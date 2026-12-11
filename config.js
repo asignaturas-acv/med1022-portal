@@ -6,12 +6,17 @@ window.PORTAL_CONFIG = {
   // Si queda vacía, el recuadro de preguntas abre un correo dirigido al docente.
   endpoint: "",
   correo: "alejcuevas@gmail.com",
-  temas: [
+  // Conocimientos transversales de base: no se sortean.
+  transversales: [
     "Validez diagnóstica: sensibilidad, especificidad, VPP y VPN",
     "Razones de verosimilitud (LR+ y LR−)",
     "Análisis crítico de estrategias diagnósticas",
     "Rol del laboratorio en el diagnóstico",
     "Proceso preanalítico: toma, manejo y envío de muestras",
+    "Protección radiológica"
+  ],
+  // Temas disciplinares: entre estos se sortean 5.
+  temas: [
     "Errores diagnósticos en el laboratorio",
     "Hematología y metabolismo del hierro",
     "Inmunohematología y medicina transfusional",
@@ -25,7 +30,6 @@ window.PORTAL_CONFIG = {
     "Estudios hormonales del aparato reproductor",
     "Diagnóstico micológico",
     "Introducción a la imagenología y principios generales",
-    "Protección radiológica",
     "Aplicaciones básicas: mamografía, densitometría ósea y estudios con contraste",
     "Tomografía computada",
     "Medicina nuclear",

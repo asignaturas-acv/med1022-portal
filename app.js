@@ -165,11 +165,12 @@ function renderPreguntas() {
 function renderSorteo() {
   const list = C.temas.map(t => "<li>" + esc(t) + "</li>").join("");
   $("p-sorteo").innerHTML = "<h2>Sorteo de temas del examen</h2>" +
-    "<p>El examen considera <b>5 temas</b> sorteados entre los " + C.temas.length + " temas trabajados en el semestre, según el calendario de clases (Cardiovascular cuenta como un solo tema). " +
+    "<p>El examen considera <b>5 temas</b> sorteados entre los " + C.temas.length + " temas disciplinares trabajados en el semestre, según el calendario de clases (Cardiovascular cuenta como un solo tema). " +
     "Lo rinden quienes tengan promedio inferior a 5,5; el sorteo está disponible para todos.</p>" +
+    "<p class='muted'>No se sortean los conocimientos transversales de base: " + C.transversales.map(esc).join("; ") + ".</p>" +
     "<p class='note'>El sorteo es único por estudiante y queda registrado para el docente: si vuelves a presionar el botón, obtendrás los mismos temas.</p>" +
     "<button class='btn amber' id='btnSorteo'>Sortear mis 5 temas</button><ol class='resultado' id='res'></ol>" +
-    "<h3 style='margin-top:18px'>Temas del semestre</h3><ul class='temas-grid' id='grid'>" + list + "</ul>";
+    "<h3 style='margin-top:18px'>Temas que entran al sorteo</h3><ul class='temas-grid' id='grid'>" + list + "</ul>";
   $("btnSorteo").addEventListener("click", () => {
     const btn = $("btnSorteo"), lis = [...$("grid").children], res = $("res");
     btn.disabled = true; res.innerHTML = "";
