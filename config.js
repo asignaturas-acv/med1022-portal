@@ -17,7 +17,6 @@ window.PORTAL_CONFIG = {
   ],
   // Temas disciplinares: entre estos se sortean 5.
   temas: [
-    "Errores diagnósticos en el laboratorio",
     "Hematología y metabolismo del hierro",
     "Inmunohematología y medicina transfusional",
     "Evaluación inmunológica en enfermedades reumatológicas",

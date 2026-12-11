@@ -90,7 +90,7 @@ function renderEv2() {
     "<div class='stat'><span>Incorrectas</span><b>" + (e.incorrectas ?? "—") + "</b></div>" +
     "<div class='stat'><span>Sin marca / doble marca</span><b>" + (e.sin_marca ?? 0) + " / " + (e.doble_marca ?? 0) + "</b></div></div>";
   h += "<p class='muted'>29 preguntas, 1 punto cada una. Nota 4,0 con el 60 % del puntaje.</p>";
-  h += "<button class='btn' id='btnPdf'>Descargar el enunciado de mi forma (PDF)</button> <span id='pdfMsg' class='muted'></span>";
+  if (e.hoja) h += "<button class='btn' id='btnHoja'>Ver mi hoja de respuestas</button> <button class='btn ghost2' id='btnHojaDl' hidden>Descargar imagen</button> <span id='hojaMsg' class='muted'></span><div id='hojaBox' hidden><img id='hojaImg' class='hoja' alt='Hoja de respuestas escaneada'></div>";
   h += "<h3 style='margin-top:22px'>Resultado por tema</h3><table><thead><tr><th>Tema</th><th style='text-align:right'>Correctas</th><th style='text-align:right'>Logro</th></tr></thead><tbody>";
   for (const [t, v] of Object.entries(temas)) h += "<tr><td>" + esc(t) + "</td><td class='n'>" + v.ok + " / " + v.n + "</td><td class='n'>" + Math.round(100 * v.ok / v.n) + " %</td></tr>";
   h += "</tbody></table>";
@@ -115,16 +115,25 @@ function renderEv2() {
   }
   h += "<p class='note'>Si tienes dudas sobre la corrección de alguna pregunta, anótala en la pestaña <b>Preguntas y comentarios</b> indicando el número de la pregunta.</p>";
   p.innerHTML = h;
-  $("btnPdf").addEventListener("click", async () => {
-    const m = $("pdfMsg"); m.textContent = "Preparando…";
-    try {
-      const key = await crypto.subtle.importKey("raw", b64d(e.pdf.key), "AES-GCM", false, ["decrypt"]);
-      const r = await fetch(e.pdf.file); if (!r.ok) throw 0;
-      const url = URL.createObjectURL(new Blob([await decrypt(key, await r.arrayBuffer())], {type: "application/pdf"}));
-      const a = document.createElement("a"); a.href = url; a.download = "Evaluacion2_MED1022_Forma" + e.forma + ".pdf";
-      document.body.appendChild(a); a.click(); a.remove(); m.textContent = "";
-    } catch { m.textContent = "No fue posible descargar el PDF."; }
-  });
+  if (e.hoja) {
+    let url = null;
+    $("btnHoja").addEventListener("click", async () => {
+      const m = $("hojaMsg"), box = $("hojaBox");
+      if (url) { box.hidden = !box.hidden; $("btnHoja").textContent = box.hidden ? "Ver mi hoja de respuestas" : "Ocultar mi hoja de respuestas"; return; }
+      m.textContent = "Cargando…";
+      try {
+        const key = await crypto.subtle.importKey("raw", b64d(e.hoja.key), "AES-GCM", false, ["decrypt"]);
+        const r = await fetch(e.hoja.file); if (!r.ok) throw 0;
+        url = URL.createObjectURL(new Blob([await decrypt(key, await r.arrayBuffer())], {type: "image/jpeg"}));
+        $("hojaImg").src = url; box.hidden = false; $("btnHojaDl").hidden = false; m.textContent = "";
+        $("btnHoja").textContent = "Ocultar mi hoja de respuestas";
+      } catch { m.textContent = "No fue posible cargar la imagen."; }
+    });
+    $("btnHojaDl").addEventListener("click", () => {
+      const a = document.createElement("a"); a.href = url; a.download = "Hoja_respuestas_Evaluacion2_MED1022.jpg";
+      document.body.appendChild(a); a.click(); a.remove();
+    });
+  }
 }
 
 // ---------- preguntas ----------

@@ -60,3 +60,6 @@ td.n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;white-sp
 .foot{padding:20px 16px 40px;font-size:.85rem}
 @media (max-width:600px){.tabs button{flex:1 1 45%}.card{padding:16px}}
 @media print{.top,.tabs,.foot,#salir{display:none}.panel{display:block!important}}
+.btn.ghost2{background:#fff;color:var(--teal);border:1px solid var(--teal)}
+#hojaBox{margin-top:14px;border:1px solid var(--line);border-radius:10px;overflow:auto;max-height:85vh;background:#fff}
+img.hoja{display:block;width:100%;height:auto}
