@@ -4,7 +4,7 @@ window.PORTAL_CONFIG = {
   salt: "MED1022-2026|",
   // URL de la aplicación web de Google Apps Script que recibe las preguntas.
   // Si queda vacía, el recuadro de preguntas abre un correo dirigido al docente.
-  endpoint: "",
+  endpoint: "https://script.google.com/macros/s/AKfycbz1a9MRC5ejBcxMdg41UBPxXkyGZIskYO8kC5Vu2dFEqk17Lcr2l_ka_TQ9eYeSX-Ca/exec",
   correo: "alejcuevas@gmail.com",
   // Conocimientos transversales de base: no se sortean.
   transversales: [
