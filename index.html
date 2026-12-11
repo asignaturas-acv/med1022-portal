@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Portal del estudiante · MED1022 Métodos de Diagnóstico Clínico</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap top-in">
+    <div>
+      <p class="kicker">MED1022 · Métodos de Diagnóstico Clínico · 2.º semestre 2026</p>
+      <h1>Portal del estudiante</h1>
+    </div>
+    <button id="salir" class="btn ghost" hidden>Cerrar sesión</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="login" class="card login">
+    <h2>Ingreso</h2>
+    <p class="muted">Ingresa con tu RUT y la contraseña que recibiste por correo. Tus datos se descifran en este equipo y no se envían a ningún servidor.</p>
+    <form id="fLogin" autocomplete="on">
+      <label>RUT <input id="rut" name="username" inputmode="text" autocomplete="username" placeholder="12.345.678-9" required></label>
+      <label>Contraseña <input id="pw" name="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn" id="btnLogin" type="submit">Ingresar</button>
+      <p id="loginMsg" class="msg" role="status"></p>
+    </form>
+  </section>
+
+  <div id="app" hidden>
+    <section class="card id">
+      <div>
+        <p class="kicker dark">Estudiante</p>
+        <h2 id="nombre"></h2>
+        <p class="muted" id="meta"></p>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="talleres" aria-selected="true">Notas de talleres</button>
+      <button role="tab" data-tab="ev2">Segunda evaluación</button>
+      <button role="tab" data-tab="preguntas">Preguntas y comentarios</button>
+      <button role="tab" data-tab="sorteo">Sorteo de temas del examen</button>
+    </nav>
+
+    <section class="panel card" id="p-talleres"></section>
+    <section class="panel card" id="p-ev2" hidden></section>
+    <section class="panel card" id="p-preguntas" hidden></section>
+    <section class="panel card" id="p-sorteo" hidden></section>
+  </div>
+</main>
+
+<footer class="wrap foot muted">Coordinador: Dr. Alejandro Cuevas Villegas · Universidad Mayor, sede Temuco</footer>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
