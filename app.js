@@ -68,8 +68,35 @@ function renderTalleres() {
   }
   h += "</tbody></table>";
   h += "<div class='big'><div class='stat navy'><span>Promedio de talleres</span><b>" + fmt(D.promedio) + "</b></div></div>";
+  const conDet = D.talleres.filter(t => t.detalle);
+  if (conDet.length) {
+    h += "<h3 style='margin-top:22px'>Detalle de la evaluación</h3><p class='muted'>Puntaje por criterio, comentarios y pauta de cada taller evaluado con rúbrica. La evaluación es grupal: todos los integrantes del grupo reciben el mismo detalle.</p>";
+    for (const t of conDet) h += detalleTaller(t);
+  }
   h += "<p class='note'>Notas en escala de 1,0 a 7,0. El promedio es el promedio simple de los talleres con nota. Si un taller aparece sin entrega o sin intento y crees que es un error, escríbelo en la pestaña <b>Preguntas y comentarios</b>.</p>";
   $("p-talleres").innerHTML = h;
+}
+
+
+const pts = n => n == null ? "—" : String(Math.round(n * 100) / 100).replace(".", ",");
+function detalleTaller(t) {
+  const d = t.detalle, p = d.pauta;
+  let h = "<details class='det'><summary><b>" + esc(t.id.replace("T", "Taller ")) + " · " + esc(t.nombre) + "</b><span>Nota " + fmt(t.nota) + "</span></summary><div class='det-in'>";
+  if (d.contexto) h += "<p class='muted'>" + esc(d.contexto) + "</p>";
+  if (d.criterios.length) {
+    h += "<table><thead><tr><th>Criterio</th><th style='text-align:right'>Puntaje</th></tr></thead><tbody>";
+    for (const c of d.criterios) h += "<tr><td>" + esc(c.nombre) + "</td><td class='n'>" + pts(c.puntaje) + " / " + pts(c.max) + "</td></tr>";
+    h += "<tr><td><b>Total</b></td><td class='n'>" + pts(d.total) + " / " + pts(d.total_max) + "</td></tr></tbody></table>";
+  }
+  if (d.comentario) h += "<div class='coment'><b>Comentarios del docente</b><p>" + esc(d.comentario) + "</p></div>";
+  h += "<details class='pauta'><summary>Ver la pauta de evaluación</summary><p class='muted'>" + esc(p.titulo) + "</p><table><thead><tr>" +
+    p.th.map(x => "<th>" + esc(x) + "</th>").join("") + "</tr></thead><tbody>" +
+    p.criterios.map(r => "<tr>" + r.map(x => "<td>" + esc(x) + "</td>").join("") + "</tr>").join("") + "</tbody></table>";
+  for (const n of p.notas) h += "<p class='small'>" + esc(n) + "</p>";
+  if (p.tabla) h += "<p class='small'><b>" + esc(p.tabla.titulo) + "</b></p><div class='scroll'><table class='small'><thead><tr>" + p.tabla.th.map(x => "<th>" + esc(x) + "</th>").join("") +
+    "</tr></thead><tbody>" + p.tabla.filas.map(r => "<tr>" + r.map(x => "<td>" + esc(x) + "</td>").join("") + "</tr>").join("") + "</tbody></table></div>";
+  h += "</details></div></details>";
+  return h;
 }
 
 // ---------- segunda evaluación ----------
